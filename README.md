@@ -78,23 +78,7 @@ npm run web2app
 
 ### 🎮 Adventure 2: The Fully Automated Magic! (For Experienced Users!)
 
-**Just 4 commands and everything is done automatically!**
-
-#### **For VS Code Users:**
-
-```bash
-# Step 1: Download the magic box
-git clone https://github.com/AshishY794/web2appA.git
-cd web2appA
-
-# Step 2: Install dependencies
-npm install
-
-# Step 3: Enter the magic world!
-npm run web2app
-```
-
-#### **For Command Line Users:**
+**Just 3 commands and everything is done automatically!**
 
 ```bash
 # Step 1: Download the magic box
@@ -114,16 +98,6 @@ npm install
 # Or everyone can use:
 npm run web2app
 ```
-
-**What `web2app` does automatically:**
-- ✅ Checks your project structure
-- ✅ Installs GitHub CLI if needed
-- ✅ Logs you into GitHub
-- ✅ Helps you add your website files
-- ✅ Sets up your Git repository
-- ✅ Customizes your app settings
-- ✅ Pushes everything to GitHub
-- ✅ Waits for build and downloads your APK
 - 🎉 **You get your APK automatically!**
 
 **That's it! No more steps needed!** 🎉
