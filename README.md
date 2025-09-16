@@ -34,9 +34,9 @@ This is like a magic box that takes your website (HTML, CSS, JavaScript) and tur
 
 ## 🚀 Super Easy Setup (Choose Your Adventure!)
 
-### 🎮 Adventure 1: Manual Setup (Recommended for First Time!)
+### 🎮 Adventure 1: Automatic Setup (Recommended for First Time!)
 
-**Step-by-step setup to understand everything:**
+**Fully automated setup - everything happens automatically:**
 
 #### **For VS Code Users:**
 
@@ -77,9 +77,9 @@ npm run web2app
 - ✅ Builds your APK automatically
 
 
-### 🎮 Adventure 2: The Step-by-Step Journey (Learn Everything!)
+### 🎮 Adventure 2: Manual Step-by-Step (Learn Everything!)
 
-If you want to understand every step, follow this guide:
+If you want to understand every step and do it manually, follow this guide:
 
 #### **Step 1: Get the Magic Box** 📦
 ```bash
