@@ -115,28 +115,6 @@ npm install
 npm run web2app
 ```
 
-#### **For Command Line Users:**
-
-```bash
-# Step 1: Download the magic box
-git clone https://github.com/AshishY794/web2appA.git
-cd web2appA
-
-# Step 2: Install dependencies (IMPORTANT!)
-npm install
-
-# Step 3: Run the automated setup
-npm run web2app
-```
-
-**What happens:**
-- ✅ Downloads all required tools
-- ✅ Installs GitHub CLI if needed
-- ✅ Guides you through setup
-- ✅ **Auto-detects custom icons and splash screens**
-- ✅ Builds your APK automatically
-
-
 ### 🎮 Adventure 2: Manual Step-by-Step (Learn Everything!)
 
 If you want to understand every step and do it manually, follow this guide:
@@ -150,7 +128,19 @@ cd web2appA
 
 **What this does:** Downloads all the tools you need to turn websites into apps!
 
-#### **Step 2: Check Your GitHub Account** 🔐
+#### **Step 2: Install Dependencies** 📦
+```bash
+# Install all required packages
+npm install
+
+
+```
+
+**What this does:** Installs all the required tools and dependencies needed for the project.
+
+**Important:** This step is required before running any other commands!
+
+#### **Step 3: Check Your GitHub Account** 🔐
 ```bash
 # Check if you're logged in to GitHub
 gh auth status
@@ -163,7 +153,7 @@ gh auth login
 
 **If you get an error:** Don't worry! See the "Problems and Solutions" section below! 😊
 
-#### **Step 3: Add Your Website** 🌐
+#### **Step 4: Add Your Website** 🌐
 Put your website files in the `www` folder:
 
 ```bash
@@ -191,7 +181,7 @@ www/
     └── custom-font.ttf
 ```
 
-#### **Step 4: Make It Your Own** 🏠
+#### **Step 5: Make It Your Own** 🏠
 ```bash
 # Remove the old connection
 git remote remove origin
@@ -202,7 +192,7 @@ git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
 
 **What this does:** Connects your project to your own GitHub account instead of the original one.
 
-#### **Step 5: Customize Your App** 🎨
+#### **Step 6: Customize Your App** 🎨
 Edit the `apk-config.json` file to make your app special:
 
 ```json
@@ -227,7 +217,7 @@ Edit the `apk-config.json` file to make your app special:
 2. Name it `icon.png`
 3. Put it in the `www/` folder
 
-#### **Step 6: Send It to GitHub** 🚀
+#### **Step 7: Send It to GitHub** 🚀
 ```bash
 # Add all your files
 git add .
@@ -241,7 +231,7 @@ git push origin main
 
 **What this does:** Saves your website to GitHub and starts building your app automatically!
 
-#### **Step 7: Get Your App!** 📱
+#### **Step 8: Get Your App!** 📱
 ```bash
 # Check if your app is ready and download it
 npm run web2apk getapp
