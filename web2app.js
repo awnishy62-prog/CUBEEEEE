@@ -313,9 +313,24 @@ async function addCustomWebsite() {
       }
     }
     
-    // Check parent directory for common website files
+    // Check parent directory for common website files (including modern frameworks)
     const parentDir = path.join(process.cwd(), '..');
-    const commonFiles = ['index.html', 'style.css', 'script.js', 'app.js', 'main.js', 'styles.css'];
+    const commonFiles = [
+      // Basic HTML/CSS/JS
+      'index.html', 'style.css', 'script.js', 'app.js', 'main.js', 'styles.css',
+      // React
+      'package.json', 'src', 'public', 'build', 'dist',
+      // Vue
+      'vue.config.js', 'src', 'public', 'dist',
+      // Angular
+      'angular.json', 'src', 'dist',
+      // Svelte
+      'svelte.config.js', 'src', 'public', 'build',
+      // Next.js
+      'next.config.js', 'pages', 'app', 'public', '.next',
+      // Nuxt.js
+      'nuxt.config.js', 'pages', 'components', 'public', '.nuxt'
+    ];
     
     let foundFiles = [];
     for (const file of commonFiles) {
@@ -326,35 +341,80 @@ async function addCustomWebsite() {
     }
     
     if (foundFiles.length > 0) {
-      console.log(chalk.green(`✅ Found website files: ${foundFiles.join(', ')}`));
+      console.log(chalk.green(`✅ Found project files: ${foundFiles.join(', ')}`));
+      
+      // Detect project type
+      let projectType = 'Basic HTML/CSS/JS';
+      if (foundFiles.includes('package.json')) {
+        try {
+          const packageJson = await fs.readJson(path.join(parentDir, 'package.json'));
+          if (packageJson.dependencies && packageJson.dependencies.react) {
+            projectType = 'React';
+          } else if (packageJson.dependencies && packageJson.dependencies.vue) {
+            projectType = 'Vue';
+          } else if (packageJson.dependencies && packageJson.dependencies['@angular/core']) {
+            projectType = 'Angular';
+          } else if (packageJson.dependencies && packageJson.dependencies.svelte) {
+            projectType = 'Svelte';
+          } else if (packageJson.dependencies && packageJson.dependencies.next) {
+            projectType = 'Next.js';
+          } else if (packageJson.dependencies && packageJson.dependencies.nuxt) {
+            projectType = 'Nuxt.js';
+          } else {
+            projectType = 'Node.js/JavaScript';
+          }
+        } catch (e) {
+          projectType = 'JavaScript Project';
+        }
+      }
+      
+      console.log(chalk.blue(`🎯 Detected project type: ${projectType}`));
       
       // Ensure www directory exists
       await fs.ensureDir('www');
       
-      // Copy found files
-      for (const file of foundFiles) {
-        const sourcePath = path.join(parentDir, file);
-        const destPath = path.join('www', file);
-        await fs.copy(sourcePath, destPath);
-        console.log(chalk.gray(`📄 Copied: ${file}`));
-      }
-      
-      // Also copy any other HTML, CSS, JS files
-      const allFiles = await fs.readdir(parentDir);
-      for (const file of allFiles) {
-        const filePath = path.join(parentDir, file);
-        const stat = await fs.stat(filePath);
-        
-        if (stat.isFile() && (file.endsWith('.html') || file.endsWith('.css') || file.endsWith('.js'))) {
+      // For modern frameworks, copy the entire project structure
+      if (['React', 'Vue', 'Angular', 'Svelte', 'Next.js', 'Nuxt.js', 'Node.js/JavaScript', 'JavaScript Project'].includes(projectType)) {
+        console.log(chalk.yellow('📦 Copying entire project structure...'));
+        await fs.copy(parentDir, 'www', {
+          filter: (src, dest) => {
+            // Skip node_modules, .git, and other unnecessary folders
+            const relativePath = path.relative(parentDir, src);
+            return !relativePath.startsWith('node_modules') && 
+                   !relativePath.startsWith('.git') && 
+                   !relativePath.startsWith('.next') && 
+                   !relativePath.startsWith('.nuxt') &&
+                   !relativePath.startsWith('dist') &&
+                   !relativePath.startsWith('build');
+          }
+        });
+        console.log(chalk.green('✅ Project structure copied successfully!'));
+      } else {
+        // For basic HTML/CSS/JS, copy individual files
+        for (const file of foundFiles) {
+          const sourcePath = path.join(parentDir, file);
           const destPath = path.join('www', file);
-          if (!await fs.pathExists(destPath)) { // Don't overwrite already copied files
-            await fs.copy(filePath, destPath);
-            console.log(chalk.gray(`📄 Copied: ${file}`));
+          await fs.copy(sourcePath, destPath);
+          console.log(chalk.gray(`📄 Copied: ${file}`));
+        }
+        
+        // Also copy any other HTML, CSS, JS files
+        const allFiles = await fs.readdir(parentDir);
+        for (const file of allFiles) {
+          const filePath = path.join(parentDir, file);
+          const stat = await fs.stat(filePath);
+          
+          if (stat.isFile() && (file.endsWith('.html') || file.endsWith('.css') || file.endsWith('.js'))) {
+            const destPath = path.join('www', file);
+            if (!await fs.pathExists(destPath)) { // Don't overwrite already copied files
+              await fs.copy(filePath, destPath);
+              console.log(chalk.gray(`📄 Copied: ${file}`));
+            }
           }
         }
+        
+        console.log(chalk.green('✅ Website files copied successfully!'));
       }
-      
-      console.log(chalk.green('✅ Website files copied successfully!'));
     } else {
       // Ask for manual path if no files found
       const websitePath = await askQuestion('No website files found in parent directory. Enter the path to your website folder: ');

@@ -32,6 +32,45 @@ This is like a magic box that takes your website (HTML, CSS, JavaScript) and tur
 - 🎓 **Students**: Great for school projects
 - 👴 **Grandparents**: Simple enough for anyone!
 
+## 🌟 What Can Be Converted to APK?
+
+**This tool can convert ANY web project to Android APK!** Here's what's supported:
+
+### **✅ Supported Project Types:**
+
+**🎨 Basic Web Projects:**
+- HTML/CSS/JavaScript websites
+- Static websites
+- Landing pages
+- Portfolio sites
+
+**⚛️ Modern JavaScript Frameworks:**
+- **React** - React apps, Create React App, Vite React
+- **Vue.js** - Vue 2, Vue 3, Nuxt.js
+- **Angular** - Angular 2+, Angular CLI projects
+- **Svelte** - Svelte, SvelteKit
+- **Next.js** - React with Next.js
+- **Nuxt.js** - Vue with Nuxt.js
+
+**📱 Progressive Web Apps (PWA):**
+- Any PWA with manifest.json
+- Service worker enabled apps
+- Offline-capable web apps
+
+**🔧 Other Web Technologies:**
+- Node.js web applications
+- TypeScript projects
+- Webpack/Vite built projects
+- Any project that can run in a browser
+
+### **🎯 How It Works:**
+
+1. **Detects your project type** automatically
+2. **Copies your entire project** (excluding node_modules, .git, etc.)
+3. **Uses Capacitor** to wrap your web app
+4. **Builds native Android APK** with your web content
+5. **Your web app becomes a real Android app!**
+
 ## 🚀 Super Easy Setup (Choose Your Adventure!)
 
 ### 🎮 Adventure 1: Automatic Setup (Recommended for First Time!)
