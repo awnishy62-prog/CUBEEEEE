@@ -99,8 +99,8 @@ jobs:
           node scripts/update-config.js
         fi
         
-        # Initialize Capacitor
-        npx cap init "Web2App" "com.example.web2app" || echo "Capacitor already initialized"
+        # Skip initialization since capacitor.config.ts already exists
+        echo "Capacitor already initialized with capacitor.config.ts"
         
         # Add Android platform
         npx cap add android || echo "Android platform already exists"
