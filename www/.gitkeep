@@ -1,0 +1,6 @@
+# This file ensures the www folder is tracked by Git
+# Users should place their website files here:
+# - index.html (required)
+# - CSS files
+# - JavaScript files  
+# - Images and other assets
