@@ -3,11 +3,11 @@
 [![Build APK](https://github.com/AshishY794/web2appA/actions/workflows/build-apk.yml/badge.svg)](https://github.com/AshishY794/web2appA/actions/workflows/build-apk.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**🎉 Turn your website into an Android app in just 5 minutes! No coding experience needed!**
+**🎉 Turn ANY web project into an Android app in just 5 minutes! No coding experience needed!**
 
 ## 🌟 What is this?
 
-This is like a magic box that takes your website (HTML, CSS, JavaScript) and turns it into an Android app (APK file) that you can install on any Android phone or tablet!
+This is like a magic box that takes ANY web project (HTML, CSS, JavaScript, React, Vue, Angular, etc.) and turns it into an Android app (APK file) that you can install on any Android phone or tablet!
 
 **Think of it like this:**
 - 📱 You have a website (like a digital book)
