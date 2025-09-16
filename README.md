@@ -67,9 +67,29 @@ This is like a magic box that takes ANY web project (HTML, CSS, JavaScript, Reac
 
 1. **Detects your project type** automatically
 2. **Copies your entire project** (excluding node_modules, .git, etc.)
-3. **Uses Capacitor** to wrap your web app
-4. **Builds native Android APK** with your web content
-5. **Your web app becomes a real Android app!**
+3. **Auto-detects custom assets** (icons, splash screens)
+4. **Uses Capacitor** to wrap your web app
+5. **Builds native Android APK** with your web content
+6. **Your web app becomes a real Android app!**
+
+### **🎨 Automatic Asset Detection:**
+
+The tool automatically detects and uses your custom assets:
+
+**🖼️ App Icons:**
+- Looks for: `icon.png`, `favicon.ico`, `logo.svg`
+- Size: 192x192 pixels recommended
+- Format: PNG, ICO, or SVG
+
+**🎨 Splash Screens:**
+- Looks for: `splash.png`, `splash-screen.png`
+- Size: 1080x1920 pixels recommended
+- Format: PNG or JPG
+
+**✅ What happens:**
+- If found: Uses your custom assets automatically
+- If not found: Uses beautiful default assets
+- No user input needed - completely automatic!
 
 ## 🚀 Super Easy Setup (Choose Your Adventure!)
 
@@ -113,6 +133,7 @@ npm run web2app
 - ✅ Downloads all required tools
 - ✅ Installs GitHub CLI if needed
 - ✅ Guides you through setup
+- ✅ **Auto-detects custom icons and splash screens**
 - ✅ Builds your APK automatically
 
 

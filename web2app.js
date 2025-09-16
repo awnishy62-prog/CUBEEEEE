@@ -398,13 +398,21 @@ async function addCustomWebsite() {
           console.log(chalk.gray(`📄 Copied: ${file}`));
         }
         
-        // Also copy any other HTML, CSS, JS files
+        // Also copy any other HTML, CSS, JS files and assets
         const allFiles = await fs.readdir(parentDir);
         for (const file of allFiles) {
           const filePath = path.join(parentDir, file);
           const stat = await fs.stat(filePath);
           
-          if (stat.isFile() && (file.endsWith('.html') || file.endsWith('.css') || file.endsWith('.js'))) {
+          if (stat.isFile() && (
+            file.endsWith('.html') || 
+            file.endsWith('.css') || 
+            file.endsWith('.js') ||
+            file === 'icon.png' ||
+            file === 'splash.png' ||
+            file.endsWith('.ico') ||
+            file.endsWith('.svg')
+          )) {
             const destPath = path.join('www', file);
             if (!await fs.pathExists(destPath)) { // Don't overwrite already copied files
               await fs.copy(filePath, destPath);
@@ -494,6 +502,25 @@ async function customizeAppSettings() {
     console.log(chalk.green('✅ Default app settings applied!'));
   }
 
+  // Auto-detect icon and splash screen files
+  const iconPath = "www/icon.png";
+  const splashPath = "www/splash.png";
+  const iconExists = await fs.pathExists(iconPath);
+  const splashExists = await fs.pathExists(splashPath);
+  
+  console.log(chalk.gray(`🔍 Auto-detecting assets...`));
+  if (iconExists) {
+    console.log(chalk.green(`✅ Found custom icon: ${iconPath}`));
+  } else {
+    console.log(chalk.gray(`📱 Using default icon`));
+  }
+  
+  if (splashExists) {
+    console.log(chalk.green(`✅ Found custom splash screen: ${splashPath}`));
+  } else {
+    console.log(chalk.gray(`🖼️  Using default splash screen`));
+  }
+
   // Create apk-config.json
   const config = {
     appName: appName,
@@ -501,12 +528,13 @@ async function customizeAppSettings() {
     version: version,
     description: description,
     icon: {
-      enabled: false,
-      path: "www/icon.png"
+      enabled: iconExists,
+      path: iconPath
     },
     splashScreen: {
       backgroundColor: "#ffffff",
-      imageUrl: "www/splash.png"
+      imageUrl: splashPath,
+      enabled: splashExists
     }
   };
 
@@ -519,6 +547,8 @@ async function customizeAppSettings() {
   console.log(chalk.cyan(`🆔 App ID: ${appId}`));
   console.log(chalk.cyan(`📦 Version: ${version}`));
   console.log(chalk.cyan(`📝 Description: ${description}`));
+  console.log(chalk.cyan(`🖼️  Icon: ${iconExists ? 'Custom icon detected' : 'Default icon'}`));
+  console.log(chalk.cyan(`🎨 Splash Screen: ${splashExists ? 'Custom splash detected' : 'Default splash'}`));
   console.log(chalk.yellow('\n🔄 What happens next:'));
   console.log(chalk.white('1. 📤 Push your files to GitHub'));
   console.log(chalk.white('2. 🏗️  GitHub Actions will build your APK'));
