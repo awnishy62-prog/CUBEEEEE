@@ -35,70 +35,62 @@ jobs:
       
     - name: Setup Capacitor
       run: |
-        # Create dist directory and copy files from www folder
-        mkdir -p dist
+        # Ensure www directory exists
+        mkdir -p www
         
-        # Copy files from www folder if they exist
-        if [ -d "www" ] && [ "$(ls -A www 2>/dev/null)" ]; then
-          echo "Copying files from www folder..."
-          cp -r www/* dist/ 2>/dev/null || echo "Some files could not be copied"
-        else
-          echo "No files found in www folder, creating default index.html..."
-        fi
-        
-        # Ensure index.html exists (create default if not found)
-        if [ ! -f "dist/index.html" ]; then
-          echo "Creating default index.html..."
-          cat > dist/index.html << 'EOF'
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Web App</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .container {
-            text-align: center;
-            max-width: 600px;
-        }
-        h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-        }
-        p {
-            font-size: 1.2em;
-            line-height: 1.6;
-        }
-        .success {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>🎉 Success!</h1>
-        <p>Your website has been successfully converted to an Android app!</p>
-        <div class="success">
-            <p>This is a default page. Replace the files in the www/ folder with your own website files to customize your app.</p>
-        </div>
-    </div>
-</body>
-</html>
-EOF
+        # Ensure index.html exists in www folder (create default if not found)
+        if [ ! -f "www/index.html" ]; then
+          echo "Creating default index.html in www folder..."
+          cat > www/index.html << 'EOF'
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>My Web App</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 0;
+                    padding: 20px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .container {
+                    text-align: center;
+                    max-width: 600px;
+                }
+                h1 {
+                    font-size: 3em;
+                    margin-bottom: 20px;
+                }
+                p {
+                    font-size: 1.2em;
+                    line-height: 1.6;
+                }
+                .success {
+                    background: rgba(255, 255, 255, 0.1);
+                    padding: 20px;
+                    border-radius: 10px;
+                    margin-top: 30px;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1>🎉 Success!</h1>
+                <p>Your website has been successfully converted to an Android app!</p>
+                <div class="success">
+                    <p>This is a default page. Replace the files in the www/ folder with your own website files to customize your app.</p>
+                </div>
+            </div>
+        </body>
+        </html>
+        EOF
         fi
         
         # Update configuration if apk-config.json exists
